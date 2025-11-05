@@ -1,5 +1,6 @@
-import { Controller, Get, Param, NotFoundException, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Param, NotFoundException, ParseIntPipe, Post, Body, Patch, Delete } from '@nestjs/common';
 import { CarsService } from './cars.service';
+import { ok } from 'assert';
 
 @Controller('cars')
 export class CarsController {
@@ -18,17 +19,40 @@ export class CarsController {
     }
 
     @Get(':id')
-    getCarById(@Param('id', ParseIntPipe) id: string) {
+    getCarById(@Param('id', ParseIntPipe) id: number) {
         console.log({ id });
 
-        const car = this.carsService.findOneById(parseInt(id));
+        const car = this.carsService.findOneById(id);
 
         console.log({ car });
 
         if (!car) {
             throw new NotFoundException(`Car with id ${id} not found`);
         }
+        // console.log({ car });
 
         return car;
     }
+
+    @Post()
+    createCar(@Body() body: any) {
+        return body;
+    }
+
+    @Patch(':id')
+    updateCar(@Body() body: any) {
+        return body;
+    }
+
+    @Delete(':id')
+    deleteCar(@Param('id', ParseIntPipe) id: number) {
+        return {
+            ok: true,
+            message: 'Delete car - TODO',
+            data: { id },
+            method: 'DELETE',
+            id,
+        };
+    }
+
 }
