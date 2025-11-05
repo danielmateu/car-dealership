@@ -1,24 +1,27 @@
 import { Controller, Get, Param, NotFoundException, ParseIntPipe } from '@nestjs/common';
+import { CarsService } from './cars.service';
 
 @Controller('cars')
 export class CarsController {
 
-    private cars = [
-        { id: 1, brand: 'Toyota', model: 'Corolla' },
-        { id: 2, brand: 'Honda', model: 'Civic' },
-        { id: 3, brand: 'Ford', model: 'Mustang' },
-    ];
+    constructor(
+        private readonly carsService: CarsService,
+    ) { }
 
+    // @Get()
+    // getAllCars() {
+    //     return this.cars;
+    // }
     @Get()
     getAllCars() {
-        return this.cars;
+        return this.carsService.findAll();
     }
 
     @Get(':id')
     getCarById(@Param('id', ParseIntPipe) id: string) {
         console.log({ id });
 
-        const car = this.cars.find(car => car.id === parseInt(id));
+        const car = this.carsService.findOneById(parseInt(id));
 
         console.log({ car });
 
